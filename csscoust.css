@@ -1,0 +1,224 @@
+/* ==========================================================================
+   ⚙️ EWAN CUSTOMIZER - VISUAL & OPTION PANELS CONFIGURATION
+   ========================================================================== */
+
+body.customizer-layout {
+    background-color: #ffffff !important;
+    color: #333;
+    font-family: 'Cairo', sans-serif;
+}
+
+/* 📐 هيكل الصفحة: إلغاء الفراغات وتكبير مساحة الخيارات */
+.customizer-wrapper {
+    display: flex;
+    max-width: 1280px;
+    margin: 40px auto 50px auto !important; 
+    gap: 40px;
+    padding: 0 20px;
+    position: relative;
+    z-index: 1;
+    align-items: start;
+}
+
+/* 🖼️ بوكس المعاينة والصورة: ملموم وبحجم أصغر متناسق مع حجم الكنبة */
+.visual-panel {
+    flex: 0.8; 
+    max-width: 420px; 
+    background: #ffffff !important;
+    border: 1px solid #eee !important;
+    border-radius: 16px;
+    padding: 20px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.02);
+    position: sticky;
+    top: 100px;
+}
+
+.image-container {
+    width: 100%;
+    background: #fbfbfb;
+    border-radius: 12px;
+    padding: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #f5f5f5;
+}
+
+#main-sofa-img {
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+    filter: drop-shadow(0 15px 30px rgba(0,0,0,0.08));
+}
+
+/* 🎛️ بوكس الخيارات: تم تكبيره وتوسيعه ليأخذ المساحة الأكبر بشكل ممتاز */
+.options-panel {
+    flex: 1.8; 
+    background: #ffffff !important;
+    border: 1px solid #eee !important;
+    border-radius: 16px;
+    padding: 30px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.02);
+}
+
+.section-title {
+    font-size: 1.1rem;
+    margin: 25px 0 12px;
+    color: #222;
+    font-weight: 700;
+    border-right: 4px solid #cfa15a;
+    padding-right: 10px;
+}
+
+/* توزيع أزرار الموديلات داخل البوكس الواسع */
+.options-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: 12px;
+}
+
+.opt-btn {
+    background: #f9f9f9;
+    border: 1px solid #e5e5e5;
+    padding: 14px;
+    text-align: center;
+    cursor: pointer;
+    border-radius: 8px;
+    font-weight: 600;
+    transition: all 0.2s;
+}
+
+.opt-btn.active {
+    background: #333333 !important;
+    color: #ffffff !important;
+    border-color: #333333 !important;
+}
+
+.colors-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.color-circle {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    cursor: pointer;
+    border: 3px solid #ffffff;
+    box-shadow: 0 0 8px rgba(0, 0, 0, 0.12);
+    transition: 0.2s;
+}
+
+.color-circle.active {
+    border-color: #cfa15a !important;
+    transform: scale(1.15);
+}
+
+.select-group {
+    margin-bottom: 20px;
+}
+
+.select-group select, .seats-input, #custom_measurements_input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    background: #ffffff;
+    font-family: inherit;
+}
+
+#custom_measurements_input {
+    resize: none;
+}
+
+.btn-final-checkout {
+    width: 100%;
+    padding: 16px;
+    background: #cfa15a;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: 0.2s;
+}
+
+.btn-final-checkout:hover {
+    background: #b38a4d;
+}
+
+.price-container-wrapper {
+    margin-top: 20px;
+    padding-top: 15px;
+    border-top: 1px solid #f0f0f0;
+}
+
+.price-display-wrapper {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.price-display {
+    font-size: 1.4rem;
+    color: #cfa15a;
+    font-weight: bold;
+}
+
+.under-image-actions {
+    display: flex;
+    gap: 10px;
+}
+
+.icon-action-btn {
+    background: #ffffff;
+    border: 1px solid #ddd;
+    width: 42px;
+    height: 42px;
+    border-radius: 8px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    transition: 0.2s;
+}
+
+.icon-action-btn:hover {
+    background: #333;
+    color: #fff;
+}
+
+/* ==========================================================================
+   🟢 الإشعار الأخضر الطائر والمنبثق (Fixed Floating Toast)
+   ========================================================================== */
+.fallback-toast {
+    position: fixed !important; 
+    bottom: 30px;
+    left: 30px;
+    background-color: #2ec4b6 !important; /* نفس لون الإشعار الدائري الأخضر */
+    color: #ffffff !important;
+    padding: 14px 24px;
+    border-radius: 50px; 
+    box-shadow: 0 10px 30px rgba(46, 196, 182, 0.3);
+    z-index: 999999 !important; 
+    font-weight: bold;
+    font-size: 0.95rem;
+    direction: rtl;
+    display: none; 
+    align-items: center;
+    gap: 10px;
+    animation: toastFlyIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+@keyframes toastFlyIn {
+    from { transform: translateY(40px) scale(0.9); opacity: 0; }
+    to { transform: translateY(0) scale(1); opacity: 1; }
+}
+
